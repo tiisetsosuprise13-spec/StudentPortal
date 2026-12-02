@@ -1,0 +1,118 @@
+-- Create Database
+CREATE DATABASE IF NOT EXISTS StudentPortal;
+USE StudentPortal;
+
+-- Users Table
+CREATE TABLE Users (
+    User_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Username VARCHAR(50) UNIQUE NOT NULL,
+    Password VARCHAR(50) NOT NULL,
+    Role ENUM('student','lecturer') NOT NULL
+);
+
+-- Insert demo users
+INSERT INTO Users (Username, Password, Role)
+VALUES 
+('Kutlwano', '0000', 'student'),
+('Rose', '1111', 'student'),
+('Tiisetso', '1111', 'student'),
+('DrJohn', 'lectpass', 'lecturer');
+
+-- Student Table
+CREATE TABLE Student (
+    Student_ID INT PRIMARY KEY,
+    User_ID INT NOT NULL,
+    First_Name VARCHAR(50),
+    Last_Name VARCHAR(50),
+    Program VARCHAR(100),
+    Year_Of_Study INT,
+    FOREIGN KEY (User_ID) REFERENCES Users(User_ID)
+);
+
+-- Insert students
+INSERT INTO Student (Student_ID, User_ID, First_Name, Last_Name, Program, Year_Of_Study)
+VALUES
+(1234, 1, 'Kutlwano', '', 'BSc Data Science', 3),
+(5678, 2, 'Rose', '', 'BSc Data Science', 3),
+(9123, 3, 'Tiisetso', '', 'BSc Data Science', 3);
+
+-- Lecturer Table
+CREATE TABLE Lecturer (
+    Lecturer_ID INT AUTO_INCREMENT PRIMARY KEY,
+    User_ID INT NOT NULL,
+    First_Name VARCHAR(50),
+    Last_Name VARCHAR(50),
+    FOREIGN KEY (User_ID) REFERENCES Users(User_ID)
+);
+
+-- Insert lecturer
+INSERT INTO Lecturer (User_ID, First_Name, Last_Name)
+VALUES (4, 'John', 'Doe');
+
+-- Program Table
+CREATE TABLE Program (
+    Program_ID INT PRIMARY KEY AUTO_INCREMENT,
+    Program_Name VARCHAR(100),
+    Duration INT,
+    Total_Credits INT
+);
+
+INSERT INTO Program (Program_Name, Duration, Total_Credits)
+VALUES ('BSc Data Science', 3, 360);
+
+-- Module Table
+CREATE TABLE Module (
+    Module_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Module_Name VARCHAR(100),
+    Semester INT,
+    Credits INT
+);
+
+-- Insert 3 modules per semester × 6 semesters
+-- Each module = 20 credits (3 modules per semester × 6 semesters = 360)
+INSERT INTO Module (Module_Name, Semester, Credits) VALUES
+('Math 101',1,20),('Programming 101',1,20),('Stats 101',1,20),
+('Math 102',2,20),('Programming 102',2,20),('Stats 102',2,20),
+('Math 201',3,20),('Programming 201',3,20),('Stats 201',3,20),
+('Math 202',4,20),('Programming 202',4,20),('Stats 202',4,20),
+('Math 301',5,20),('Programming 301',5,20),('Stats 301',5,20),
+('Math 302',6,20),('Programming 302',6,20),('Stats 302',6,20);
+
+-- Marks Table
+CREATE TABLE Marks (
+    Mark_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Student_ID INT NOT NULL,
+    Module_ID INT NOT NULL,
+    Mark INT,
+    Grade VARCHAR(20),
+    Credits_Awarded INT,
+    FOREIGN KEY (Student_ID) REFERENCES Student(Student_ID),
+    FOREIGN KEY (Module_ID) REFERENCES Module(Module_ID)
+);
+
+-- Marks for Kutlwano (Student_ID 1234)
+INSERT INTO Marks (Student_ID, Module_ID, Mark, Grade, Credits_Awarded) VALUES
+(1234,1,85,'Distinction',20),(1234,2,78,'Distinction',20),(1234,3,65,'Pass',20),
+(1234,4,55,'Pass',20),(1234,5,40,'Fail',0),(1234,6,72,'Pass',20),
+(1234,7,88,'Distinction',20),(1234,8,91,'Distinction',20),(1234,9,60,'Pass',20),
+(1234,10,48,'Fail',0),(1234,11,70,'Pass',20),(1234,12,66,'Pass',20),
+(1234,13,82,'Distinction',20),(1234,14,77,'Distinction',20),(1234,15,68,'Pass',20),
+(1234,16,75,'Distinction',20),(1234,17,45,'Fail',0),(1234,18,80,'Distinction',20);
+
+-- Marks for Rose (Student_ID 5678)
+INSERT INTO Marks (Student_ID, Module_ID, Mark, Grade, Credits_Awarded) VALUES
+(5678,1,55,'Pass',20),(5678,2,60,'Pass',20),(5678,3,50,'Pass',20),
+(5678,4,42,'Fail',0),(5678,5,68,'Pass',20),(5678,6,74,'Pass',20),
+(5678,7,80,'Distinction',20),(5678,8,85,'Distinction',20),(5678,9,45,'Fail',0),
+(5678,10,60,'Pass',20),(5678,11,70,'Pass',20),(5678,12,50,'Pass',20),
+(5678,13,75,'Distinction',20),(5678,14,78,'Distinction',20),(5678,15,82,'Distinction',20),
+(5678,16,67,'Pass',20),(5678,17,55,'Pass',20),(5678,18,48,'Fail',0);
+
+-- Marks for Tiisetso (Student_ID 9123)
+INSERT INTO Marks (Student_ID, Module_ID, Mark, Grade, Credits_Awarded) VALUES
+(9123,1,90,'Distinction',20),(9123,2,85,'Distinction',20),(9123,3,70,'Pass',20),
+(9123,4,65,'Pass',20),(9123,5,72,'Pass',20),(9123,6,80,'Distinction',20),
+(9123,7,50,'Pass',20),(9123,8,45,'Fail',0),(9123,9,60,'Pass',20),
+(9123,10,55,'Pass',20),(9123,11,68,'Pass',20),(9123,12,73,'Pass',20),
+(9123,13,82,'Distinction',20),(9123,14,78,'Distinction',20),(9123,15,85,'Distinction',20),
+(9123,16,77,'Distinction',20),(9123,17,88,'Distinction',20),(9123,18,90,'Distinction',20);
